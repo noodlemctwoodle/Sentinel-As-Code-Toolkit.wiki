@@ -1,5 +1,3 @@
-# ARM Template to YAML Bulk Conversion Process
-
 ![Beta](https://img.shields.io/badge/status-beta-orange) ![Conversion](https://img.shields.io/badge/feature-conversion-blue) ![Bulk](https://img.shields.io/badge/processing-bulk-green)
 
 The **ARM Template to YAML Bulk Conversion Process** automatically detects, converts, and manages multiple Microsoft Sentinel Analytics Rules within a single ARM template. This comprehensive process transforms complex ARM templates containing multiple rules into individual, properly formatted YAML files.
