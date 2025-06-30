@@ -16,6 +16,88 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [0.0.7] - 2025-06-30
+
+### Added
+
+- **Comprehensive Test Suite**: 68 unit tests covering all functionality
+  - Validation tests for YAML syntax, structure, and Sentinel-specific fields
+  - MITRE ATT&CK validation tests with comprehensive tactics/techniques coverage
+  - Connector validation tests including custom connector support
+  - ARM to YAML conversion tests with field mapping validation
+  - Field order validation tests for all template types
+  - Constants and utility function tests
+- **Cross-Platform CI/CD Testing**: Automated testing across multiple environments
+  - Ubuntu, Windows, and macOS support
+  - Node.js 18 and 20 compatibility testing
+  - GitHub Actions integration with comprehensive test pipeline
+- **Enhanced Code Quality**: Comprehensive linting and standardization
+  - ESLint configuration with TypeScript support
+  - Automated code quality checks in CI/CD pipeline
+  - Standardized code patterns across entire codebase
+
+### Changed
+
+- **Standardized Connector Properties**: Unified usage of `displayName` property
+  - Updated all completion providers to use `displayName` consistently
+  - Enhanced connector validation logic for better accuracy
+  - Improved IntelliSense suggestions for data connectors
+- **Trigger Operator Format**: Standardized to use short forms
+  - Updated validation logic to accept both formats but prefer short forms
+  - Enhanced auto-completion suggestions for trigger operators
+- **Field Order Validation**: Enhanced validation for advanced templates
+  - Improved `EXPECTED_ORDER` in constants to match advanced template requirements
+  - Better handling of partial field scenarios in validation
+  - Enhanced field order correction suggestions
+
+### Fixed
+
+- **MITRE Validation Logic**: Corrected validation for invalid tactics and techniques
+  - Fixed error reporting to properly flag unknown MITRE elements
+  - Enhanced validation to work with MITRE ATT&CK v16 data structure
+  - Improved error messages and suggestions for MITRE corrections
+- **GUID Validation**: Enhanced format validation for rule IDs
+  - Added comprehensive GUID format checking
+  - Better error messages for invalid GUID formats
+  - Support for both uppercase and lowercase GUID formats
+- **Test Infrastructure**: Fixed test discovery and execution
+  - Corrected test runner configuration for VS Code extension testing
+  - Fixed test file imports and module resolution
+  - Enhanced test setup and teardown procedures
+- **Build Process**: Optimized packaging and CI/CD pipeline
+  - Fixed `.vscodeignore` to properly exclude test files from VSIX packages
+  - Enhanced GitHub Actions workflow for better artifact generation
+  - Improved build script reliability and performance
+
+### Technical Improvements
+
+- **Constants Export**: Added missing exports for formatter and validator modules
+  - `DURATION_CONVERSION_PATTERNS`, `WEEKS_PATTERN`
+  - `SENTINEL_RULE_INDICATORS`, `MIN_SENTINEL_INDICATORS`
+  - Enhanced module organization and dependency management
+- **Error Handling**: Improved validation error reporting
+  - Better integration with VS Code Problems panel
+  - Enhanced error message clarity and actionability
+  - Improved validation result formatting
+- **Performance Optimizations**: Enhanced extension loading and execution
+  - Optimized test execution for faster CI/CD pipelines
+  - Improved memory usage during validation operations
+  - Better caching mechanisms for repeated validations
+
+### Development
+
+- **Test Coverage**: Achieved comprehensive test coverage across all modules
+  - Extension activation and command registration tests
+  - Validation engine tests with edge case coverage
+  - Data loader tests for MITRE and connector modules
+  - Conversion utility tests with complex scenario validation
+- **Quality Assurance**: Enhanced development workflow
+  - Automated linting and formatting in CI/CD pipeline
+  - Comprehensive code review through test validation
+  - Better debugging and troubleshooting capabilities
+
+---
+
 ## [0.0.6] - 2025-06-25
 
 ### Added
@@ -226,6 +308,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 | Version | Release Date | Key Features |
 |---------|--------------|--------------|
+| **0.0.7** | 2025-06-30 | Comprehensive testing, quality improvements, CI/CD enhancements |
 | **0.0.6** | 2025-06-25 | Wiki documentation, enhanced conversion, expanded templates |
 | **0.0.5** | 2025-06-24 | ARM to YAML conversion, bulk processing, naming strategies |
 | **0.0.4** | 2025-06-24 | Content-based detection, repository migration, debugging |
@@ -236,6 +319,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ---
 
 ## Migration Notes
+
+### Upgrading from 0.0.6 to 0.0.7
+
+- No breaking changes for end users
+- Enhanced reliability through comprehensive testing
+- Improved validation accuracy and error reporting
+- Better performance and reduced memory usage
+- Standardized code patterns may improve extension responsiveness
 
 ### Upgrading from 0.0.5 to 0.0.6
 
@@ -272,9 +363,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## Roadmap
 
-### Upcoming Features (0.0.7)
+### Upcoming Features (0.0.8)
 
-- Advanced KQL query validation
+- Advanced KQL query validation with syntax checking
 - Integration with Azure REST APIs for live validation
 - Custom rule template creation and sharing
 - Enhanced performance for large workspaces
