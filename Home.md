@@ -11,8 +11,8 @@
 **Complete documentation is available in our [Wiki](https://github.com/noodlemctwoodle/SentinelCodeGuard/wiki)**
 
 - **[Getting Started Guide](https://github.com/noodlemctwoodle/SentinelCodeGuard/wiki)** - Complete feature overview and quick start
-- **[Rule Templates](https://github.com/noodlemctwoodle/SentinelCodeGuard/wiki/RuleTemplates)** - Professional templates with best practices
-- **[ARM to YAML Conversion](https://github.com/noodlemctwoodle/SentinelCodeGuard/wiki/ARMTemplatetoYAMLConversion)** - Comprehensive migration guide
+- **[Rule Templates](https://github.com/noodlemctwoodle/SentinelCodeGuard/wiki/Rule-Templates)** - Professional templates with best practices
+- **[ARM to YAML Conversion](https://github.com/noodlemctwoodle/SentinelCodeGuard/wiki/Decompile-ARM-to-YAML)** - Comprehensive migration guide
 - **[Configuration](https://github.com/noodlemctwoodle/SentinelCodeGuard/wiki/ARMTemplatetoYAMLConversion/Configuration-Options)** - Detailed setup and customization
 
 ---
@@ -85,10 +85,10 @@ Created by **TobyG** - Visit [sentinel.blog](https://sentinel.blog) for more Mic
 
 | Template | Use Case | Documentation |
 |----------|----------|---------------|
-| **Standard** | General detection rules | [Standard Rule Template](https://github.com/noodlemctwoodle/SentinelCodeGuard/wiki/RuleTemplates/StandardRuleTemplate) |
-| **Advanced** | Complex multi-stage detection | [Advanced Rule Template](https://github.com/noodlemctwoodle/SentinelCodeGuard/wiki/RuleTemplates/AdvancedRuleTemplate) |
+| **Standard** | General detection rules | [Standard Rule Template](https://github.com/noodlemctwoodle/SentinelCodeGuard/wiki/Rule-Templates#standard-template) |
+| **Advanced** | Complex multi-stage detection | [Advanced Rule Template](https://github.com/noodlemctwoodle/SentinelCodeGuard/wiki/Rule-Templates#advanced-template) |
 | **NRT** | Near real-time alerts | [NRT Template](https://github.com/noodlemctwoodle/SentinelCodeGuard/wiki/RuleTemplates/NearReal-Time(NRT)Template) |
-| **Behavior Analytics** | ML-based anomaly detection | [Behavior Analytics Template](https://github.com/noodlemctwoodle/SentinelCodeGuard/wiki/RuleTemplates/BehaviorAnalyticsTemplate) |
+| **Behavior Analytics** | ML-based anomaly detection | [Behavior Analytics Template](https://github.com/noodlemctwoodle/SentinelCodeGuard/wiki/Rule-Templates#near-real-time-template) |
 
 ---
 
@@ -134,7 +134,7 @@ Convert multiple rules from a single ARM template:
 
 ### Advanced Configuration
 
-For comprehensive configuration options, see: **[Configuration Guide](https://github.com/noodlemctwoodle/SentinelCodeGuard/wiki/ARMTemplatetoYAMLConversion/Configuration-Options)**
+For comprehensive configuration options, see: **[Configuration Guide](https://github.com/noodlemctwoodle/SentinelCodeGuard/wiki/Configuration-Guide)**
 
 ---
 
@@ -157,20 +157,13 @@ For comprehensive configuration options, see: **[Configuration Guide](https://gi
 ### Documentation
 
 - **[Complete Wiki](https://github.com/noodlemctwoodle/SentinelCodeGuard/wiki)** - Comprehensive guides and examples
-- **[Troubleshooting](https://github.com/noodlemctwoodle/SentinelCodeGuard/wiki#-getting-help)** - Common issues and solutions
-- **[Configuration Help](https://github.com/noodlemctwoodle/SentinelCodeGuard/wiki/ARMTemplatetoYAMLConversion/Configuration-Options#troubleshooting-configuration-issues)** - Setup and settings guidance
+- **[Troubleshooting](https://github.com/noodlemctwoodle/SentinelCodeGuard/wiki/Configuration-Guide#-troubleshooting)** - Common issues and solutions
+- **[Configuration Help](https://github.com/noodlemctwoodle/SentinelCodeGuard/wiki/Configuration-Guide)** - Setup and settings guidance
 
 ### Community
 
 - **[GitHub Issues](https://github.com/noodlemctwoodle/SentinelCodeGuard/issues)** - Bug reports and feature requests
-- **[Discussions](https://github.com/noodlemctwoodle/SentinelCodeGuard/discussions)** - Community support
 - **[sentinel.blog](https://sentinel.blog)** - Additional resources and tutorials
-
-### Quick Fixes
-
-- **Extension not detecting files?** Ensure YAML contains 3+ Sentinel fields (`tactics`, `techniques`, `queryFrequency`, etc.)
-- **Commands missing?** Open any YAML file to activate the extension
-- **Validation issues?** Check Problems panel for detailed diagnostics
 
 ---
 
@@ -227,7 +220,7 @@ We welcome contributions! See our [Contributing Guide](https://github.com/noodle
 
 ## 📄 License
 
-MIT License - see [LICENSE](https://github.com/noodlemctwoodle/SentinelCodeGuard/blob/main/LICENSE) for details.
+MIT License - see [LICENSE](https://github.com/noodlemctwoodle/SentinelCodeGuard/blob/main/LICENSE.txt) for details.
 
 ---
 
