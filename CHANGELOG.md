@@ -10,91 +10,113 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Planned
 
 - Enhanced KQL query validation with syntax checking
-- Additional rule templates for specialized use cases
+- Additional rule templates for specialised use cases
 - Integration with Azure DevOps for CI/CD pipelines
 - Advanced entity mapping suggestions
 
 ---
 
-## [0.0.7] - 2025-06-30
+## [0.0.7] - 2025-07-02
 
 ### Added
 
-- **Comprehensive Test Suite**: 68 unit tests covering all functionality
-  - Validation tests for YAML syntax, structure, and Sentinel-specific fields
-  - MITRE ATT&CK validation tests with comprehensive tactics/techniques coverage
-  - Connector validation tests including custom connector support
-  - ARM to YAML conversion tests with field mapping validation
-  - Field order validation tests for all template types
-  - Constants and utility function tests
-- **Cross-Platform CI/CD Testing**: Automated testing across multiple environments
-  - Ubuntu, Windows, and macOS support
-  - Node.js 18 and 20 compatibility testing
-  - GitHub Actions integration with comprehensive test pipeline
-- **Enhanced Code Quality**: Comprehensive linting and standardization
-  - ESLint configuration with TypeScript support
-  - Automated code quality checks in CI/CD pipeline
-  - Standardized code patterns across entire codebase
+- **Enhanced MITRE ATT&CK Integration**: Complete overhaul of MITRE framework support
+  - Full MITRE ATT&CK v16 dataset integrated as single source of truth
+  - Rich hover provider for techniques and tactics with detailed information, descriptions, and links
+  - Context-aware hover detection that only triggers on actual MITRE fields
+  - Comprehensive technique and tactic validation with auto-correction capabilities
+- **Rule-Type-Specific Validation**: Intelligent validation system for different rule types
+  - Dedicated validation logic for Scheduled vs Near Real-Time (NRT) rules
+  - Dynamic required field determination based on rule kind
+  - Enhanced error messaging specific to rule type requirements
+- **Improved Duration Field Handling**: Comprehensive duration field support and formatting
+  - Added `lookbackDuration` field to duration validation and auto-correction
+  - Enhanced field ordering with proper positioning of duration fields
+  - Automatic conversion of shorthand formats (`5h` → `PT5H`, `30m` → `PT30M`)
+- **Enhanced ARM Template Conversion**: Significant improvements to decompilation process
+  - Renamed context menu option to "Decompile ARM to YAML" for clarity
+  - Lowercase filename generation for consistency across platforms
+  - Improved command registration and context menu integration
+  - Enhanced error handling and validation during conversion process
+- **Professional Template System**: Updated templates with clean formatting and proper standards
+  - Removed unnecessary quotes from all MITRE tactics and techniques
+  - Eliminated invalid `relevantTechniques` field from templates
+  - Clean YAML formatting following real-world production standards
+  - Improved template naming convention (`advanced_sentinel_rule.yaml`)
+- **Code Quality and Linting**: Comprehensive code quality improvements
+  - Fixed all TypeScript linting warnings and errors
+  - Proper handling of unused variables with underscore prefix convention
+  - Consistent use of `const` vs `let` declarations
+  - Enhanced type safety and error handling
 
 ### Changed
 
-- **Standardized Connector Properties**: Unified usage of `displayName` property
-  - Updated all completion providers to use `displayName` consistently
-  - Enhanced connector validation logic for better accuracy
-  - Improved IntelliSense suggestions for data connectors
-- **Trigger Operator Format**: Standardized to use short forms
-  - Updated validation logic to accept both formats but prefer short forms
-  - Enhanced auto-completion suggestions for trigger operators
-- **Field Order Validation**: Enhanced validation for advanced templates
-  - Improved `EXPECTED_ORDER` in constants to match advanced template requirements
-  - Better handling of partial field scenarios in validation
-  - Enhanced field order correction suggestions
+- **MITRE Data Architecture**: Refactored to use complete STIX dataset exclusively
+  - Removed fallback logic in favour of authoritative dataset
+  - Streamlined data loading for improved performance
+  - Enhanced data structure for better technique and tactic relationships
+- **Field Ordering System**: Improved field organisation and positioning
+  - Added `lookbackDuration` to expected field order
+  - Removed invalid `relevantTechniques` from field ordering
+  - Better logical grouping of incident configuration fields
+- **Template Generation**: Enhanced template creation process
+  - Automatic language mode setting to YAML to prevent custom language detection
+  - Improved file naming with descriptive conventions
+  - Better template structure following production standards
+- **Formatter Engine**: Enhanced formatting capabilities
+  - Added `lookbackDuration` to duration field processing
+  - Improved error handling and YAML repair functionality
+  - Better field reordering logic with proper positioning
 
 ### Fixed
 
-- **MITRE Validation Logic**: Corrected validation for invalid tactics and techniques
-  - Fixed error reporting to properly flag unknown MITRE elements
-  - Enhanced validation to work with MITRE ATT&CK v16 data structure
-  - Improved error messages and suggestions for MITRE corrections
-- **GUID Validation**: Enhanced format validation for rule IDs
-  - Added comprehensive GUID format checking
-  - Better error messages for invalid GUID formats
-  - Support for both uppercase and lowercase GUID formats
-- **Test Infrastructure**: Fixed test discovery and execution
-  - Corrected test runner configuration for VS Code extension testing
-  - Fixed test file imports and module resolution
-  - Enhanced test setup and teardown procedures
-- **Build Process**: Optimized packaging and CI/CD pipeline
-  - Fixed `.vscodeignore` to properly exclude test files from VSIX packages
-  - Enhanced GitHub Actions workflow for better artifact generation
-  - Improved build script reliability and performance
+- **MITRE Hover Provider**: Resolved false positive triggers on non-MITRE fields
+  - Hover provider now only activates within actual MITRE sections (`tactics:`, `techniques:`)
+  - Eliminated incorrect triggering on entity mappings and other YAML arrays
+  - Improved context detection for more accurate hover behaviour
+- **Duration Field Processing**: Comprehensive duration handling improvements
+  - `lookbackDuration` now properly included in formatting and validation
+  - Consistent duration conversion across all duration fields
+  - Proper field positioning in generated YAML output
+- **Template Quality Issues**: Resolved formatting and content issues in all templates
+  - Corrected MITRE tactic names to proper format (no spaces, proper capitalisation)
+  - Removed quotes from all non-string values following YAML best practices
+  - Eliminated invalid Sentinel fields from templates
+- **Language Mode Detection**: Fixed automatic language assignment for generated templates
+  - Templates now correctly open as YAML files instead of custom language mode
+  - Proper VS Code integration with standard YAML features
+- **Code Quality**: Addressed all linting warnings and TypeScript issues
+  - Proper parameter naming for intentionally unused variables
+  - Consistent variable declaration patterns
+  - Enhanced type safety throughout codebase
+
+### Removed
+
+- **Invalid Template Fields**: Cleaned up templates by removing non-standard fields
+  - Removed `relevantTechniques` field (not supported in Microsoft Sentinel)
+  - Eliminated unnecessary quotes around MITRE values and other identifiers
+- **Redundant MITRE Logic**: Streamlined MITRE data handling
+  - Removed fallback data structures in favour of complete dataset
+  - Eliminated duplicate validation pathways
+- **Legacy Code Patterns**: Cleaned up codebase for better maintainability
+  - Removed unused imports and variables
+  - Eliminated redundant validation patterns
+  - Simplified code structure for better performance
 
 ### Technical Improvements
 
-- **Constants Export**: Added missing exports for formatter and validator modules
-  - `DURATION_CONVERSION_PATTERNS`, `WEEKS_PATTERN`
-  - `SENTINEL_RULE_INDICATORS`, `MIN_SENTINEL_INDICATORS`
-  - Enhanced module organization and dependency management
-- **Error Handling**: Improved validation error reporting
-  - Better integration with VS Code Problems panel
-  - Enhanced error message clarity and actionability
-  - Improved validation result formatting
-- **Performance Optimizations**: Enhanced extension loading and execution
-  - Optimized test execution for faster CI/CD pipelines
-  - Improved memory usage during validation operations
-  - Better caching mechanisms for repeated validations
-
-### Development
-
-- **Test Coverage**: Achieved comprehensive test coverage across all modules
-  - Extension activation and command registration tests
-  - Validation engine tests with edge case coverage
-  - Data loader tests for MITRE and connector modules
-  - Conversion utility tests with complex scenario validation
-- **Quality Assurance**: Enhanced development workflow
-  - Automated linting and formatting in CI/CD pipeline
-  - Comprehensive code review through test validation
-  - Better debugging and troubleshooting capabilities
+- **Performance Enhancements**: Optimised extension loading and operation
+  - Improved MITRE data loading efficiency
+  - Streamlined validation processes
+  - Reduced memory footprint through better data management
+- **Developer Experience**: Enhanced development and debugging capabilities
+  - Comprehensive linting configuration and compliance
+  - Improved error handling and logging
+  - Better code organisation and documentation
+- **Extension Architecture**: Refined extension structure and behaviour
+  - Proper command registration and lifecycle management
+  - Enhanced provider integration (hover, completion, formatting)
+  - Improved workspace integration and file handling
 
 ---
 
@@ -103,7 +125,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - **Comprehensive Wiki Documentation**: Complete documentation overhaul with detailed guides
-  - Rule Templates: Standard, Advanced, NRT, and Behavior Analytics templates
+  - Rule Templates: Standard, Advanced, NRT, and Behaviour Analytics templates
   - ARM Conversion: Conversion Overview, Configuration Options, Field Mapping, Naming Strategies, Bulk Process
   - Troubleshooting guides and best practices for all features
 - **Enhanced ARM Template Conversion**: Improved field mapping and validation logic
@@ -111,8 +133,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Complete MITRE ATT&CK v16 framework data with all tactics and techniques
   - Comprehensive data connector definitions with 180+ connectors
 - **New Rule Templates**:
-  - Behavior Analytics Template for ML-based detection
-  - Enhanced NRT Template with optimized configuration
+  - Behaviour Analytics Template for ML-based detection
+  - Enhanced NRT Template with optimised configuration
 - **Configuration Enhancements**:
   - Additional conversion options for enterprise scenarios
   - Better default values and validation
@@ -120,7 +142,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - **Cleaned Package Configuration**: Removed redundant `activationEvents` to let VS Code auto-generate
-- **Optimized Extension Packaging**: Improved `.vscodeignore` to reduce extension size
+- **Optimised Extension Packaging**: Improved `.vscodeignore` to reduce extension size
 - **Documentation Structure**: Moved detailed documentation to wiki, streamlined README
 - **Performance Improvements**: Reduced extension package size and improved loading times
 
@@ -150,7 +172,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - `ruleId`: GUID-based naming for unique identification
   - `original`: Sequential numbering based on source filename
 - **Comprehensive Configuration Options**: Extensive settings under `sentinelRules.conversion.*`
-  - Output directory customization
+  - Output directory customisation
   - Validation toggle options
   - Formatting preferences
   - Default value configuration
@@ -176,10 +198,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- **Content-Based Rule Detection**: Revolutionary approach that automatically detects Sentinel rules by analyzing YAML content rather than filename patterns
+- **Content-Based Rule Detection**: Revolutionary approach that automatically detects Sentinel rules by analysing YAML content rather than filename patterns
   - Works with any YAML file containing 3+ Sentinel-specific fields
   - No special naming conventions required
-  - Flexible file organization support
+  - Flexible file organisation support
 - **Enhanced Debugging**: Comprehensive logging system for troubleshooting extension activation and command registration
 
 ### Changed
@@ -211,7 +233,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - **Import Path Architecture**: Restructured module imports for better reliability
-- **Extension Packaging**: Improved build process for consistent behavior across environments
+- **Extension Packaging**: Improved build process for consistent behaviour across environments
 
 ### Fixed
 
@@ -246,7 +268,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Professional Formatting Engine**:
   - Intelligent field reordering according to Microsoft best practices
   - Missing field completion with sensible defaults
-  - YAML structure optimization
+  - YAML structure optimisation
 
 ### Changed
 
@@ -258,7 +280,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Validation accuracy for complex rule structures
 - Performance issues with large rule files
-- Memory usage optimization
+- Memory usage optimisation
 
 ### Removed
 
@@ -286,7 +308,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Basic framework support
   - Validation warnings for unknown values
 - **VS Code Integration**: 
-  - Problems panel integration for centralized error reporting
+  - Problems panel integration for centralised error reporting
   - Syntax highlighting for YAML files
   - Command palette integration
 - **Core Commands**:
@@ -308,7 +330,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 | Version | Release Date | Key Features |
 |---------|--------------|--------------|
-| **0.0.7** | 2025-06-30 | Comprehensive testing, quality improvements, CI/CD enhancements |
+| **0.0.7** | 2025-07-02 | Enhanced MITRE integration, rule-type validation, duration handling, professional templates |
 | **0.0.6** | 2025-06-25 | Wiki documentation, enhanced conversion, expanded templates |
 | **0.0.5** | 2025-06-24 | ARM to YAML conversion, bulk processing, naming strategies |
 | **0.0.4** | 2025-06-24 | Content-based detection, repository migration, debugging |
@@ -322,11 +344,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Upgrading from 0.0.6 to 0.0.7
 
-- No breaking changes for end users
-- Enhanced reliability through comprehensive testing
-- Improved validation accuracy and error reporting
-- Better performance and reduced memory usage
-- Standardized code patterns may improve extension responsiveness
+- **No breaking changes** for end users - all existing functionality preserved
+- **Enhanced MITRE experience**: Improved hover information and validation accuracy
+- **Better template quality**: Existing templates will format cleaner with new standards
+- **Improved duration handling**: `lookbackDuration` and other duration fields now format automatically
+- **Template generation improvements**: New templates use better naming (`advanced_sentinel_rule.yaml`)
+- **ARM conversion enhancement**: Context menu now shows "Decompile ARM to YAML" with improved functionality
 
 ### Upgrading from 0.0.5 to 0.0.6
 
