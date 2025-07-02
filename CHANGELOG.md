@@ -1,4 +1,4 @@
-# Changelog
+![Beta](https://img.shields.io/badge/status-beta-orange) ![Changelog](https://img.shields.io/badge/type-changelog-blue)
 
 All notable changes to the SentinelCodeGuard extension will be documented in this file.
 
