@@ -672,7 +672,6 @@ tags:
 query: |
   let lookback = 1d;
   let anomalyThreshold = 2;
-  
   BehaviorAnalytics
   | where TimeGenerated >= ago(lookback)
   | where ActivityType in ("LogOn", "FailedLogOn", "UserAccess")
