@@ -618,7 +618,7 @@ RiskLevel = case(
 
 ## Anomaly Detection Template
 
-![Complexity](https://img.shields.io/badge/complexity-high-orange) ![AI](https://img.shields.io/badge/powered-by-AI-purple)
+![Complexity](https://img.shields.io/badge/complexity-high-orange) ![AI](https://img.shields.io/badge/powered_by-AI-purple)
 
 ### Purpose
 
