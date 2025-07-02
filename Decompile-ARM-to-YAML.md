@@ -1,3 +1,5 @@
+# Decompile ARM to YAML
+
 ![Beta](https://img.shields.io/badge/status-beta-orange) ![Conversion](https://img.shields.io/badge/feature-conversion-blue) ![Bulk](https://img.shields.io/badge/processing-bulk-green)
 
 The **Decompile ARM to YAML** feature transforms Microsoft Sentinel Analytics Rules from ARM (Azure Resource Manager) JSON templates into clean, maintainable YAML files optimised for development workflows and version control. This powerful conversion capability bridges the gap between Azure's deployment format and modern rule authoring practices.
@@ -10,7 +12,7 @@ The ARM to YAML conversion feature addresses the critical need for transforming 
 
 ### Key Benefits
 
-- **Developer-Friendly Format**: Transform complex ARM / JSON into readable YAML
+- **Developer-Friendly Format**: Transform complex ARM JSON into readable YAML
 - **Bulk Processing**: Convert multiple rules simultaneously from a single template
 - **Intelligent Validation**: Automatic MITRE ATT&CK framework validation
 - **Smart Naming**: Multiple file naming strategies for organised output
@@ -216,6 +218,302 @@ The conversion feature employs intelligent file selection logic:
 - Warning notifications for potential issues
 - Recommendations for manual review items
 
+## Field Mapping Reference
+
+### Core Identification Fields
+
+Understanding how ARM template properties map to YAML fields is essential for successful conversion validation.
+
+#### Rule Identification Mapping
+
+| ARM Source | YAML Target | Transformation |
+|------------|-------------|----------------|
+| `name` property (GUID extraction) | `id` | Extract GUID from ARM resource name |
+| Generated GUID | `id` | Create new unique identifier if none exists |
+| `properties.displayName` | `name` | Direct copy with validation |
+| `properties.description` | `description` | Multiline formatting preservation |
+| `properties.templateVersion` | `version` | Direct mapping or default "1.0.0" |
+| `kind` property | `kind` | Direct mapping or default "Scheduled" |
+
+**ARM Template Example**:
+```json
+{
+  "name": "[concat(parameters('workspace'),'/Microsoft.SecurityInsights/','12345678-1234-1234-1234-123456789abc')]",
+  "kind": "Scheduled",
+  "properties": {
+    "displayName": "Suspicious Login Activity",
+    "description": "This rule detects suspicious login activity\\nfrom multiple geographic locations",
+    "templateVersion": "2.1.0"
+  }
+}
+```
+
+**YAML Output**:
+```yaml
+id: 12345678-1234-1234-1234-123456789abc
+name: Suspicious Login Activity
+description: |
+  This rule detects suspicious login activity
+  from multiple geographic locations
+version: 2.1.0
+kind: Scheduled
+```
+
+### Configuration Fields Mapping
+
+#### Severity and Status Conversion
+
+| ARM Source | YAML Target | Transformation |
+|------------|-------------|----------------|
+| `properties.severity` | `severity` | Case normalisation and validation |
+| `properties.enabled: true` | `status` | `"Available"` |
+| `properties.enabled: false` | `status` | `"Disabled"` |
+
+**Severity Normalisation Examples**:
+- `"high"` → `"High"`
+- `"MEDIUM"` → `"Medium"`
+- `"invalid"` → `"Medium"` (default fallback)
+
+### Timing and Execution Mapping
+
+#### Query Timing Configuration
+
+| ARM Source | YAML Target | Transformation |
+|------------|-------------|----------------|
+| `properties.queryFrequency` | `queryFrequency` | ISO 8601 format validation |
+| `properties.queryPeriod` | `queryPeriod` | ISO 8601 format validation |
+| `properties.triggerOperator` | `triggerOperator` | Operator normalisation |
+| `properties.triggerThreshold` | `triggerThreshold` | Direct numeric mapping |
+
+**Duration Format Normalisation**:
+- `"5m"` → `"PT5M"`
+- `"1h"` → `"PT1H"`
+- `"2d"` → `"P2D"`
+- `"15 minutes"` → `"PT15M"`
+
+**Trigger Operator Mapping**:
+- `"GreaterThan"` → `"gt"`
+- `"LessThan"` → `"lt"`
+- `"Equal"` → `"eq"`
+- `"NotEqual"` → `"ne"`
+
+### MITRE ATT&CK Framework Mapping
+
+#### Tactics and Techniques Conversion
+
+| ARM Source | YAML Target | Transformation |
+|------------|-------------|----------------|
+| `properties.tactics` | `tactics` | Array validation with MITRE normalisation |
+| `properties.techniques` | `techniques` | Array validation with technique ID normalisation |
+
+**MITRE Tactic Normalisation**:
+- `"initial-access"` → `"InitialAccess"`
+- `"lateral-movement"` → `"LateralMovement"`
+- `"privilege-escalation"` → `"PrivilegeEscalation"`
+
+**Technique ID Normalisation**:
+- `"t1078"` → `"T1078"`
+- `"1078"` → `"T1078"`
+- `"t1078.1"` → `"T1078.001"`
+
+### Data Source Configuration Mapping
+
+#### Required Data Connectors
+
+| ARM Source | YAML Target | Transformation |
+|------------|-------------|----------------|
+| `properties.requiredDataConnectors` | `requiredDataConnectors` | Array of connector objects |
+
+**ARM Template Example**:
+```json
+{
+  "properties": {
+    "requiredDataConnectors": [
+      {
+        "connectorId": "AzureActiveDirectory",
+        "dataTypes": ["SigninLogs", "AuditLogs"]
+      },
+      {
+        "connectorId": "SecurityEvents",
+        "dataTypes": ["SecurityEvent"]
+      }
+    ]
+  }
+}
+```
+
+**YAML Output**:
+```yaml
+requiredDataConnectors:
+  - connectorId: AzureActiveDirectory
+    dataTypes:
+      - SigninLogs
+      - AuditLogs
+  - connectorId: SecurityEvents
+    dataTypes:
+      - SecurityEvent
+```
+
+### Query and Logic Mapping
+
+#### Query Formatting Conversion
+
+| ARM Source | YAML Target | Transformation |
+|------------|-------------|----------------|
+| `properties.query` | `query` | Format preservation with escape sequence handling |
+
+**Query Format Processing**:
+
+**ARM Template** (escaped):
+```json
+{
+  "properties": {
+    "query": "SecurityEvent\\n| where EventID == 4624\\n| where LogonType == 2\\n// Interactive logons only\\n| summarize count() by Account"
+  }
+}
+```
+
+**YAML Output** (formatted):
+```yaml
+query: |
+  SecurityEvent
+  | where EventID == 4624
+  | where LogonType == 2
+  // Interactive logons only
+  | summarize count() by Account
+```
+
+### Entity Mappings Conversion
+
+#### Entity Configuration Mapping
+
+| ARM Source | YAML Target | Transformation |
+|------------|-------------|----------------|
+| `properties.entityMappings` | `entityMappings` | Complex object array mapping |
+
+**ARM Template Example**:
+```json
+{
+  "properties": {
+    "entityMappings": [
+      {
+        "entityType": "Account",
+        "fieldMappings": [
+          {
+            "identifier": "FullName",
+            "columnName": "UserPrincipalName"
+          },
+          {
+            "identifier": "Name",
+            "columnName": "AccountName"
+          }
+        ]
+      },
+      {
+        "entityType": "IP",
+        "fieldMappings": [
+          {
+            "identifier": "Address",
+            "columnName": "SourceIPAddress"
+          }
+        ]
+      }
+    ]
+  }
+}
+```
+
+**YAML Output**:
+```yaml
+entityMappings:
+  - entityType: Account
+    fieldMappings:
+      - identifier: FullName
+        columnName: UserPrincipalName
+      - identifier: Name
+        columnName: AccountName
+  - entityType: IP
+    fieldMappings:
+      - identifier: Address
+        columnName: SourceIPAddress
+```
+
+### Advanced Features Mapping
+
+#### Incident Configuration
+
+| ARM Source | YAML Target | Transformation |
+|------------|-------------|----------------|
+| `properties.incidentConfiguration` | `incidentConfiguration` | Complex object preservation |
+| `properties.eventGroupingSettings` | `eventGroupingSettings` | Object preservation |
+| `properties.alertDetailsOverride` | `alertDetailsOverride` | Complex object with template variables |
+| `properties.customDetails` | `customDetails` | Key-value mapping preservation |
+| `properties.suppressionDuration` | `suppressionDuration` | ISO 8601 duration validation |
+| `properties.suppressionEnabled` | `suppressionEnabled` | Boolean preservation |
+
+### Field Ordering and Structure
+
+The conversion process applies consistent field ordering according to SentinelCodeGuard standards:
+
+```yaml
+# Standard YAML field order
+id: "..."
+name: "..."
+description: "..."
+severity: "..."
+status: "..."
+requiredDataConnectors: [...]
+queryFrequency: "..."
+queryPeriod: "..."
+triggerOperator: "..."
+triggerThreshold: 0
+tactics: [...]
+techniques: [...]
+query: |
+  ...
+entityMappings: [...]
+incidentConfiguration: {...}    # If present
+eventGroupingSettings: {...}    # If present
+suppressionDuration: "..."      # If present
+suppressionEnabled: false       # If present
+alertDetailsOverride: {...}     # If present
+customDetails: {...}            # If present
+version: "..."
+kind: "..."
+```
+
+### Default Values and Fallbacks
+
+When ARM template fields are missing, the conversion process applies sensible defaults:
+
+| Missing Field | Default Value | Reasoning |
+|---------------|---------------|-----------|
+| `severity` | `"Medium"` | Safe middle-ground severity |
+| `status` | `"Available"` | Assumes rule should be active |
+| `queryFrequency` | `"PT5M"` | Common 5-minute interval |
+| `queryPeriod` | `"PT5M"` | Matches frequency for NRT-style rules |
+| `triggerOperator` | `"gt"` | Most common threshold operation |
+| `triggerThreshold` | `0` | Trigger on any results |
+| `version` | `"1.0.0"` | Initial version number |
+| `kind` | `"Scheduled"` | Standard rule type |
+
+**Missing Data Connectors Placeholder**:
+```yaml
+requiredDataConnectors:
+  - connectorId: YourConnectorId
+    dataTypes:
+      - YourDataType
+```
+
+**Missing Entity Mappings Placeholder**:
+```yaml
+entityMappings:
+  - entityType: Account
+    fieldMappings:
+      - identifier: FullName
+        columnName: YourColumnName
+```
+
 ## Configuration Options
 
 ### Basic Configuration Settings
@@ -235,10 +533,6 @@ The conversion feature employs intelligent file selection logic:
 - **Default**: `""` (empty - uses source file directory)
 - **Description**: Specifies the directory where converted YAML files will be created
 - **Impact**: Enables organised file structure and separation of converted content from source templates
-- **Examples**:
-  - `"./converted-rules"` - Relative path to converted-rules folder
-  - `"/path/to/sentinel/rules"` - Absolute path to rules directory
-  - `""` - Same directory as source ARM template
 
 **Default Naming Strategy**
 - **Setting**: `sentinelRules.conversion.defaultNamingStrategy`
@@ -258,7 +552,6 @@ The conversion feature employs intelligent file selection logic:
 - **Impact**: 
   - When `true`: Creates comprehensive rule definitions with all available fields
   - When `false`: Produces minimal files focused on essential fields only
-- **Affects**: Fields like `suppressionDuration`, `incidentConfiguration`, `customDetails`
 
 **Preserve Query Formatting**
 - **Setting**: `sentinelRules.conversion.preserveQueryFormatting`
@@ -267,7 +560,6 @@ The conversion feature employs intelligent file selection logic:
 - **Impact**:
   - When `true`: Maintains original query structure whilst cleaning up escape sequences
   - When `false`: Applies more aggressive formatting that may alter original structure
-- **Considerations**: Complex queries may benefit from preserved formatting
 
 #### Validation Integration
 
@@ -276,7 +568,6 @@ The conversion feature employs intelligent file selection logic:
 - **Default**: `true`
 - **Description**: Enables automatic validation and correction of MITRE ATT&CK tactics and techniques
 - **Impact**: Provides warnings and suggestions for outdated or incorrect MITRE references
-- **Benefits**: Ensures converted rules use current MITRE framework terminology
 
 **Auto-format After Conversion**
 - **Setting**: `sentinelRules.conversion.autoFormatAfterConversion`
@@ -289,7 +580,6 @@ The conversion feature employs intelligent file selection logic:
 - **Default**: `true`
 - **Description**: Enables validation of entity types and identifiers during conversion
 - **Impact**: Helps ensure entity mappings follow Sentinel best practices and use valid entity types
-- **Validation**: Checks against supported entity types and identifier formats
 
 ### Default Value Configuration
 
@@ -299,17 +589,12 @@ The conversion feature employs intelligent file selection logic:
 - **Setting**: `sentinelRules.conversion.defaultVersion`
 - **Default**: `"1.0.0"`
 - **Description**: Version number assigned to rules that don't specify a templateVersion in the ARM template
-- **Format**: Semantic versioning (major.minor.patch)
-- **Usage**: Enables proper version tracking for converted rules
 
 **Default Status**
 - **Setting**: `sentinelRules.conversion.defaultStatus`
 - **Values**: `"Available"`, `"Disabled"`
 - **Default**: `"Available"`
 - **Description**: Status assigned to rules where the ARM template's enabled property is true
-- **Logic**: 
-  - ARM `enabled: false` → YAML `status: "Disabled"`
-  - ARM `enabled: true` → YAML `status: [defaultStatus value]`
 
 ### User Experience Configuration
 
@@ -320,23 +605,20 @@ The conversion feature employs intelligent file selection logic:
 - **Default**: `true`
 - **Description**: Controls whether a detailed summary dialog appears after conversion completion
 - **Content**: Includes conversion statistics, warnings, and recommendations
-- **Benefits**: Provides immediate feedback on conversion results and highlights areas needing attention
 
 ## Naming Strategies Explained
 
 ### Display Name Strategy (Recommended)
 
-The Display Name strategy creates human-readable filenames based on the rule's `displayName` property from the ARM template. This approach prioritises clarity and ease of identification whilst ensuring file system compatibility.
+The Display Name strategy creates human-readable filenames based on the rule's `displayName` property from the ARM template.
 
-#### Processing Logic
-
-**Character Sanitisation**:
+**Character Sanitisation Process**:
 - Replace invalid filename characters with underscores
 - Convert spaces to underscores for consistency
 - Remove consecutive underscores
 - Trim leading and trailing underscores
 - Convert to lowercase for uniformity
-- Limit length to prevent filesystem issues
+- Limit length to 100 characters
 
 **Example Transformations**:
 
@@ -345,25 +627,11 @@ The Display Name strategy creates human-readable filenames based on the rule's `
 | "Suspicious Login Activity" | `suspicious_login_activity.yaml` |
 | "Data Exfiltration via Email - High Volume" | `data_exfiltration_via_email_high_volume.yaml` |
 | "Privilege Escalation: Admin Group Modification" | `privilege_escalation_admin_group_modification.yaml` |
-| "User@Domain Login Anomaly!" | `user_domain_login_anomaly.yaml` |
 | "Multi-Factor Authentication Bypass Attempt" | `multi_factor_authentication_bypass_attempt.yaml` |
-
-#### Benefits and Considerations
-
-**Benefits**:
-- Immediately identifiable rule purpose from filename
-- Human-readable and intuitive organisation
-- Facilitates quick rule location and management
-- Ideal for documentation and team collaboration
-
-**Considerations**:
-- Potential for filename conflicts with similar rule names
-- Length limitations may truncate very long display names
-- Special characters require sanitisation
 
 ### Rule ID Strategy (Unique)
 
-The Rule ID strategy utilises the unique identifier (GUID) associated with each Sentinel rule to generate filenames. This approach guarantees uniqueness and maintains direct traceability to the original rule.
+The Rule ID strategy utilises the unique identifier (GUID) associated with each Sentinel rule to generate filenames.
 
 **Example Output**:
 ```text
@@ -372,38 +640,27 @@ The Rule ID strategy utilises the unique identifier (GUID) associated with each 
 abcdef12-3456-7890-abcd-ef1234567890.yaml
 ```
 
-#### Use Cases
-
-**Automated Pipeline Integration**: Ideal for CI/CD pipelines where unique identification is critical and human readability is secondary.
-
-**Large-Scale Deployments**: Perfect for environments managing hundreds of rules where naming conflicts must be completely avoided.
-
-**Audit and Compliance**: Provides clear audit trails linking converted YAML files to original ARM template resources.
+**Use Cases**:
+- Automated pipeline integration where unique identification is critical
+- Large-scale deployments managing hundreds of rules
+- Audit and compliance scenarios requiring clear traceability
 
 ### Original Strategy (Sequential)
 
-The Original strategy derives filenames from the source ARM template name whilst handling multiple rules through sequential numbering.
+The Original strategy derives filenames from the source ARM template name with sequential numbering for multiple rules.
 
-#### Naming Pattern
-
-**Single Rule**: Uses the base template name with .yaml extension
-**Multiple Rules**: Applies sequential numbering for additional rules
-
+**Naming Pattern**:
 ```text
 // Source: SecurityRules.json
 SecurityRules.yaml          // First rule
 SecurityRules_2.yaml        // Second rule  
 SecurityRules_3.yaml        // Third rule
-SecurityRules_n.yaml        // nth rule
 ```
 
-#### Strategic Applications
-
-**Template Preservation**: Maintains clear connection between converted rules and their source templates.
-
-**Batch Organisation**: Groups related rules by their original template source for easier management.
-
-**Migration Tracking**: Enables teams to track which rules originated from specific ARM templates during migration projects.
+**Strategic Applications**:
+- Template preservation maintaining connection to source templates
+- Batch organisation grouping related rules by source
+- Migration tracking linking rules to original ARM templates
 
 ## Validation and Quality Assurance
 
@@ -509,21 +766,24 @@ ARM Escaped → Clean YAML
 
 #### Entity Mapping Validation
 
-**Structure Verification**:
-```yaml
-# Validated Structure
-entityMappings:
-  - entityType: "Account"           # Verified against supported types
-    fieldMappings:
-      - identifier: "FullName"      # Validated identifier
-        columnName: "UserName"      # Source column reference
-```
-
 **Validation Checks**:
 - Entity types against Sentinel supported entities
 - Field identifiers against entity schema requirements
 - Column name format and validity
 - Mapping completeness and accuracy
+
+**Supported Entity Types**:
+
+| Entity Type | Supported Identifiers | Common Use Cases |
+|-------------|----------------------|------------------|
+| `Account` | `FullName`, `Name`, `UPNSuffix`, `AadUserId` | User identification |
+| `IP` | `Address` | Network source tracking |
+| `Host` | `HostName`, `DnsDomain`, `NetBiosName` | Computer/server identification |
+| `URL` | `Url` | Web resource tracking |
+| `File` | `Name`, `Directory` | File system monitoring |
+| `FileHash` | `Algorithm`, `Value` | File integrity checking |
+| `Process` | `ProcessId`, `CommandLine` | Process monitoring |
+| `DNS` | `DomainName` | DNS query tracking |
 
 ## Error Handling and Recovery
 
@@ -839,6 +1099,8 @@ The converted YAML files seamlessly integrate with other SentinelCodeGuard featu
 ## Conclusion
 
 The Decompile ARM to YAML feature represents a significant advancement in Sentinel rule management, providing comprehensive tools for transforming complex deployment artifacts into maintainable, developer-friendly rule definitions. Through intelligent processing, extensive validation, and flexible configuration options, this feature enables security teams to adopt modern development practices whilst maintaining the integrity and effectiveness of their detection capabilities.
+
+The detailed field mapping reference ensures accurate conversion from ARM templates to YAML format while preserving all rule functionality and adding appropriate validations. Understanding these mappings is essential for successful conversion validation and post-conversion rule maintenance.
 
 The feature's integration with SentinelCodeGuard's broader ecosystem ensures that converted rules benefit from the full range of development, validation, and maintenance capabilities, creating a seamless workflow from initial conversion through ongoing rule lifecycle management.
 
