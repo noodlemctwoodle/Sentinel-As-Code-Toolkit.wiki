@@ -21,103 +21,38 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - **Enhanced MITRE ATT&CK Integration**: Complete overhaul of MITRE framework support
-  - Full MITRE ATT&CK v16 dataset integrated as single source of truth
   - Rich hover provider for techniques and tactics with detailed information, descriptions, and links
   - Context-aware hover detection that only triggers on actual MITRE fields
-  - Comprehensive technique and tactic validation with auto-correction capabilities
+  - Full MITRE ATT&CK v16 dataset integrated as single source of truth
 - **Rule-Type-Specific Validation**: Intelligent validation system for different rule types
   - Dedicated validation logic for Scheduled vs Near Real-Time (NRT) rules
   - Dynamic required field determination based on rule kind
-  - Enhanced error messaging specific to rule type requirements
-- **Improved Duration Field Handling**: Comprehensive duration field support and formatting
+- **Improved Duration Field Handling**: Comprehensive duration field support
   - Added `lookbackDuration` field to duration validation and auto-correction
-  - Enhanced field ordering with proper positioning of duration fields
   - Automatic conversion of shorthand formats (`5h` → `PT5H`, `30m` → `PT30M`)
-- **Enhanced ARM Template Conversion**: Significant improvements to decompilation process
-  - Renamed context menu option to "Decompile ARM to YAML" for clarity
-  - Lowercase filename generation for consistency across platforms
-  - Improved command registration and context menu integration
-  - Enhanced error handling and validation during conversion process
-- **Professional Template System**: Updated templates with clean formatting and proper standards
-  - Removed unnecessary quotes from all MITRE tactics and techniques
-  - Eliminated invalid `relevantTechniques` field from templates
-  - Clean YAML formatting following real-world production standards
+- **Professional Template System**: Updated templates with clean formatting
   - Improved template naming convention (`advanced_sentinel_rule.yaml`)
-- **Code Quality and Linting**: Comprehensive code quality improvements
-  - Fixed all TypeScript linting warnings and errors
-  - Proper handling of unused variables with underscore prefix convention
-  - Consistent use of `const` vs `let` declarations
-  - Enhanced type safety and error handling
+  - Clean YAML formatting following production standards
 
 ### Changed
 
-- **MITRE Data Architecture**: Refactored to use complete STIX dataset exclusively
-  - Removed fallback logic in favour of authoritative dataset
-  - Streamlined data loading for improved performance
-  - Enhanced data structure for better technique and tactic relationships
-- **Field Ordering System**: Improved field organisation and positioning
-  - Added `lookbackDuration` to expected field order
-  - Removed invalid `relevantTechniques` from field ordering
-  - Better logical grouping of incident configuration fields
-- **Template Generation**: Enhanced template creation process
-  - Automatic language mode setting to YAML to prevent custom language detection
-  - Improved file naming with descriptive conventions
-  - Better template structure following production standards
-- **Formatter Engine**: Enhanced formatting capabilities
-  - Added `lookbackDuration` to duration field processing
-  - Improved error handling and YAML repair functionality
-  - Better field reordering logic with proper positioning
+- **ARM Template Conversion**: Renamed context menu option to "Decompile ARM to YAML" for clarity
+- **Template Generation**: Templates now correctly open as YAML files with proper language mode
+- **Field Ordering**: Improved field organisation with proper positioning of duration fields
 
 ### Fixed
 
 - **MITRE Hover Provider**: Resolved false positive triggers on non-MITRE fields
   - Hover provider now only activates within actual MITRE sections (`tactics:`, `techniques:`)
   - Eliminated incorrect triggering on entity mappings and other YAML arrays
-  - Improved context detection for more accurate hover behaviour
-- **Duration Field Processing**: Comprehensive duration handling improvements
-  - `lookbackDuration` now properly included in formatting and validation
-  - Consistent duration conversion across all duration fields
-  - Proper field positioning in generated YAML output
-- **Template Quality Issues**: Resolved formatting and content issues in all templates
-  - Corrected MITRE tactic names to proper format (no spaces, proper capitalisation)
-  - Removed quotes from all non-string values following YAML best practices
-  - Eliminated invalid Sentinel fields from templates
-- **Language Mode Detection**: Fixed automatic language assignment for generated templates
-  - Templates now correctly open as YAML files instead of custom language mode
-  - Proper VS Code integration with standard YAML features
-- **Code Quality**: Addressed all linting warnings and TypeScript issues
-  - Proper parameter naming for intentionally unused variables
-  - Consistent variable declaration patterns
-  - Enhanced type safety throughout codebase
+- **Duration Field Processing**: `lookbackDuration` now properly included in formatting and validation
+- **Template Quality**: Removed unnecessary quotes from MITRE values following YAML best practices
 
 ### Removed
 
 - **Invalid Template Fields**: Cleaned up templates by removing non-standard fields
   - Removed `relevantTechniques` field (not supported in Microsoft Sentinel)
-  - Eliminated unnecessary quotes around MITRE values and other identifiers
-- **Redundant MITRE Logic**: Streamlined MITRE data handling
-  - Removed fallback data structures in favour of complete dataset
-  - Eliminated duplicate validation pathways
-- **Legacy Code Patterns**: Cleaned up codebase for better maintainability
-  - Removed unused imports and variables
-  - Eliminated redundant validation patterns
-  - Simplified code structure for better performance
-
-### Technical Improvements
-
-- **Performance Enhancements**: Optimised extension loading and operation
-  - Improved MITRE data loading efficiency
-  - Streamlined validation processes
-  - Reduced memory footprint through better data management
-- **Developer Experience**: Enhanced development and debugging capabilities
-  - Comprehensive linting configuration and compliance
-  - Improved error handling and logging
-  - Better code organisation and documentation
-- **Extension Architecture**: Refined extension structure and behaviour
-  - Proper command registration and lifecycle management
-  - Enhanced provider integration (hover, completion, formatting)
-  - Improved workspace integration and file handling
-
+  - Eliminated unnecessary quotes around MITRE values and identifiers
 ---
 
 ## [0.0.6] - 2025-06-25
