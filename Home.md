@@ -142,13 +142,13 @@ For comprehensive configuration options, see: **[Configuration Guide](https://gi
 
 | Command | Description |
 |---------|-------------|
-| `Sentinel: Generate Standard Rule Template` | Create general-purpose rule |
-| `Sentinel: Generate Advanced Rule Template` | Create complex detection rule |
-| `Sentinel: Generate NRT Rule Template` | Create near real-time rule |
-| `Sentinel: Generate Behavior Analytics Template` | Create ML-based rule |
-| `Sentinel: Decompile ARM to YAML` | Convert ARM templates to YAML |
-| `Sentinel: Format Sentinel Rule` | Format and optimise structure |
-| `Sentinel: Validate All Workspace Rules` | Bulk validation |
+| `Sentinel Rules: Generate Standard Rule Template` | Create general-purpose rule |
+| `Sentinel Rules: Generate Advanced Rule Template` | Create complex detection rule |
+| `Sentinel Rules: Generate NRT Rule Template` | Create near real-time rule |
+| `Sentinel Rules: Generate Behavior Analytics Template` | Create ML-based rule |
+| `Sentinel Rules: Decompile ARM to YAML` | Convert ARM templates to YAML |
+| `Sentinel Rules: Format Sentinel Rule` | Format and optimise structure |
+| `Sentinel Rules: Validate All Workspace Rules` | Bulk validation |
 
 ---
 
