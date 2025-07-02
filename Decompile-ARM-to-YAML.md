@@ -1,5 +1,3 @@
-# Decompile ARM to YAML
-
 ![Beta](https://img.shields.io/badge/status-beta-orange) ![Conversion](https://img.shields.io/badge/feature-conversion-blue) ![Bulk](https://img.shields.io/badge/processing-bulk-green)
 
 The **Decompile ARM to YAML** feature transforms Microsoft Sentinel Analytics Rules from ARM (Azure Resource Manager) JSON templates into clean, maintainable YAML files optimised for development workflows and version control. This powerful conversion capability bridges the gap between Azure's deployment format and modern rule authoring practices.
