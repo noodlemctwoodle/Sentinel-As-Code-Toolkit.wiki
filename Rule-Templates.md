@@ -1020,9 +1020,6 @@ customDetails:
 - [Sentinel Community GitHub](https://github.com/Azure/Azure-Sentinel)
 - [Security Content Hub](https://techcommunity.microsoft.com/t5/azure-sentinel-blog/bg-p/AzureSentinelBlog)
 - [KQL Learning Resources](https://docs.microsoft.com/azure/data-explorer/kusto/query/tutorials/learn-common-operators)
-### SentinelCodeGuard Resources
-- [Installation Guide](https://github.com/noodlemctwoodle/SentinelCodeGuard/wiki)
-- [Configuration Options](https://github.com/noodlemctwoodle/SentinelCodeGuard/wiki/Configuration-Options)
-- [ARM Template Conversion](https://github.com/noodlemctwoodle/SentinelCodeGuard/wiki/ARMTemplatetoYAMLConversion)
+
 ---
 *For technical support and feature requests, visit our [GitHub repository](https://github.com/noodlemctwoodle/SentinelCodeGuard) or consult the [comprehensive wiki documentation](https://github.com/noodlemctwoodle/SentinelCodeGuard/wiki).*
