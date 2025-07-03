@@ -144,13 +144,13 @@ For comprehensive configuration options, see: **[Configuration Guide](https://gi
 
 | Command | Description |
 |---------|-------------|
-| `Sentinel Rules: Generate Standard Rule Template` | Create general-purpose rule |
-| `Sentinel Rules: Generate Advanced Rule Template` | Create complex detection rule |
-| `Sentinel Rules: Generate NRT Rule Template` | Create near real-time rule |
-| `Sentinel Rules: Generate Behavior Analytics Template` | Create ML-based rule |
+| `Sentinel Rules: Generate Rule Template` | Interactive template creation workflow with multiple template types |
+| `Sentinel Rules: Generate New Rule ID` | Generate new GUID for current rule |
+| `Sentinel Rules: Generate New IDs for All Rules` | Bulk GUID regeneration for workspace |
+| `Sentinel Rules: Fix Field Order` | Reorder fields according to best practices |
+| `Sentinel Rules: Format Sentinel Rule` | Format and optimise rule structure |
+| `Sentinel Rules: Bulk Maintenance & Validation` | Workspace-wide validation and maintenance |
 | `Sentinel Rules: Decompile ARM to YAML` | Convert ARM templates to YAML |
-| `Sentinel Rules: Format Sentinel Rule` | Format and optimise structure |
-| `Sentinel Rules: Validate All Workspace Rules` | Bulk validation |
 
 ---
 
