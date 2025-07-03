@@ -171,40 +171,6 @@ For comprehensive configuration options, see: **[Configuration Guide](https://gi
 
 ## 📈 Recent Updates
 
-### v0.0.7 (2025-07-01)
-
-#### 🎯 Enhanced MITRE ATT&CK Integration
-- **Full MITRE ATT&CK v16 dataset** integrated as single source of truth
-- **Rich hover provider** for techniques and tactics with detailed information
-- **Context-aware hovers** that only trigger on actual MITRE fields
-- **Comprehensive technique/tactic validation** with auto-correction
-
-#### 🔧 Improved Formatting & Validation
-- **Rule-type-specific validation** for Scheduled vs NRT rules
-- **Enhanced duration handling** including `lookbackDuration` field support
-- **Better field ordering** with `lookbackDuration` positioned correctly
-- **Improved error handling** and YAML repair functionality
-
-#### 🔄 ARM Conversion Enhancements
-- **Renamed context menu** to "Decompile ARM to YAML" for clarity
-- **Lowercase filename generation** for consistency
-- **Improved command registration** and context menu integration
-- **Better error handling** during conversion process
-
-#### 🛠️ Developer Experience
-- **Cleaner validation logic** with unused imports removed
-- **Refactored required fields** logic for maintainability
-- **Enhanced support** with proper definitions
-- **Improved organisation** and documentation
-
-### v0.0.6 (2025-06-25)
-
-- **Enhanced ARM Conversion** with improved field mapping
-- **Comprehensive Wiki Documentation** with detailed guides
-- **Expanded Templates** including Behavior Analytics and NRT
-- **Performance Optimisations** and cleaner packaging
-- **Better Validation** with enhanced MITRE ATT&CK support
-
 [View Full Changelog](https://github.com/noodlemctwoodle/SentinelCodeGuard/blob/main/CHANGELOG.md)
 
 ---
