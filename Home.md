@@ -8,8 +8,6 @@
 
 ## 📖 Documentation
 
-**Complete documentation is available in our [Wiki](https://github.com/noodlemctwoodle/SentinelCodeGuard/wiki)**
-
 - **[Getting Started Guide](https://github.com/noodlemctwoodle/SentinelCodeGuard/wiki)** - Complete feature overview and quick start
 - **[Rule Templates](https://github.com/noodlemctwoodle/SentinelCodeGuard/wiki/Generate-Rule-Template)** - Professional templates with best practices
 - **[ARM to YAML Conversion](https://github.com/noodlemctwoodle/SentinelCodeGuard/wiki/Decompile-ARM-to-YAML)** - Comprehensive migration guide
