@@ -353,15 +353,14 @@ malware-detection.yaml:
 
 ## See Also
 
-- **[GUID Management](GUID-Management)** - Bulk GUID operations and rule identification
-- **[Rule Templates](Rule-Templates)** - Template generation and validation
-- **[ARM to YAML Conversion](ARM-to-YAML-Conversion)** - Conversion validation workflows
-- **[Configuration Guide](Configuration-Guide)** - Advanced validation and formatting settings
-- **[Validation Reference](Validation-Reference)** - Complete validation rules and requirements
+- **[GUID Management](https://github.com/noodlemctwoodle/SentinelCodeGuard/wiki/GUID-Management)** - Bulk GUID operations and rule identification
+- **[Rule Templates](https://github.com/noodlemctwoodle/SentinelCodeGuard/wiki/Rule-Templates)** - Template generation and validation
+- **[ARM to YAML Conversion](https://github.com/noodlemctwoodle/SentinelCodeGuard/wiki/Decompile-ARM-to-YAML)** - Conversion validation workflows
+- **[Configuration Guide](https://github.com/noodlemctwoodle/SentinelCodeGuard/wiki/Configuration-Guide)** - Advanced validation and formatting settings
+- **[Format and Fix Field Order](https://github.com/noodlemctwoodle/SentinelCodeGuard/wiki/Format-and-Fix-Field-Order)** - Complete formatting of rules and and ordering
 
 ---
 
 **Need Help?** 
 - 📖 Check our [FAQ](FAQ) for common questions
 - 🐛 Report issues on [GitHub](https://github.com/noodlemctwoodle/SentinelCodeGuard/issues)
-- 💬 Join discussions in our [Community](https://github.com/noodlemctwoodle/SentinelCodeGuard/discussions)
