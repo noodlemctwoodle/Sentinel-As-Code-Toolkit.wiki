@@ -171,7 +171,7 @@ For comprehensive configuration options, see: **[Configuration Guide](https://gi
 
 ## 📈 Recent Updates
 
-[View Full Changelog](https://github.com/noodlemctwoodle/SentinelCodeGuard/blob/main/CHANGELOG.md)
+**[View Full Changelog](https://github.com/noodlemctwoodle/SentinelCodeGuard/wiki/Change-Log)**
 
 ---
 
