@@ -16,7 +16,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
-## v0.0.9 (2025-07-03)
+## [v0.0.9] 2025-07-03
 
 #### 🌐 Enhanced MITRE ATT&CK Support
 
@@ -52,7 +52,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Error Prevention** - Ensures unique identifiers across rule sets
 - **Professional Command Structure** - Clean, organized command palette experience
 
-## v0.0.8 (2025-07-02)
+## [v0.0.8] 2025-07-02
 
 #### 🎯 Enhanced Template Creation Workflow
 
