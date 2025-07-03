@@ -16,6 +16,67 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## v0.0.9 (2025-07-03)
+
+#### 🌐 Enhanced MITRE ATT&CK Support
+
+- **Multi-Framework Coverage** - Now supports Enterprise, Mobile, and ICS MITRE ATT&CK frameworks
+- **Eliminated "Tactics Not Found" Errors** - Comprehensive coverage of all Sentinel-supported tactics and techniques
+- **Framework-Aware Hover Information** - Enhanced tooltips showing which framework tactics/techniques belong to
+- **Official MITRE Data Integration** - Direct use of official MITRE JSON data sources for accuracy
+
+#### 🆔 GUID Management Features
+
+- **Regenerate Rule GUID** - Right-click on YAML files to replace existing GUIDs with new ones
+- **Add Missing GUID** - Automatically detect files without GUIDs and offer to add them
+- **Smart GUID Detection** - Recognises both actual GUIDs and template placeholders (`{{GUID}}`)
+- **Confirmation Dialogs** - Preview old and new GUIDs before replacement
+- **Auto-GUID Templates** - All new templates automatically replace `{{GUID}}` placeholders with real UUIDs
+
+#### 🛠️ Enhanced Template Experience
+
+- **Unified Command Interface** - Single "Generate Rule Template" command in command palette with interactive template selection
+- **Streamlined Command Palette** - Removed individual template commands for cleaner interface
+- **Dual Access Points** - Templates available via both command palette and right-click context menu
+- **Unique IDs for Every Template** - No more duplicate GUIDs when creating multiple templates
+- **Proper Indentation Preservation** - GUID replacement maintains YAML formatting
+- **Context Menu Integration** - "Regenerate Rule GUID" available via right-click
+- **Bulk Template Creation** - Each template gets a unique GUID automatically
+
+#### 🎯 Developer Productivity
+
+- **Simplified Workflow** - One command for all template types instead of multiple separate commands
+- **Quick GUID Regeneration** - Perfect for duplicating existing rules
+- **Template-to-Production** - Convert templates with placeholder GUIDs to production-ready rules
+- **Rule Duplication Workflow** - Copy existing rules and generate new GUIDs instantly
+- **Error Prevention** - Ensures unique identifiers across rule sets
+- **Professional Command Structure** - Clean, organized command palette experience
+
+## v0.0.8 (2025-07-02)
+
+#### 🎯 Enhanced Template Creation Workflow
+
+- **Interactive template selection** with visual quick-pick interface
+- **Intelligent right-click workflow** - Right-click folder → Create Sentinel Rule Template → Choose type → Select location
+- **All template types available** from context menu (Standard, Advanced, NRT, Behaviour Analytics, Minimal, Fallback)
+- **Smart default locations** using right-clicked folder path
+- **Professional file naming** with template-specific suggestions
+
+#### 🛠️ Improved User Experience
+
+- **Single entry point** for all template creation via "Create Sentinel Rule Template..."
+- **Step-by-step workflow** with clear prompts and cancellation support
+- **Automatic file opening** after template creation
+- **Enhanced notifications** for success and error states
+- **Native VS Code integration** using standard save dialogues and UI patterns
+
+#### 📋 Template Management
+
+- **Visual template selection** with icons, descriptions, and use cases
+- **Template-specific filenames** following established naming conventions
+- **Support for both extensions** (.yaml and .yml)
+- **Comprehensive template library** covering all Sentinel rule scenarios
+
 ## [0.0.7] - 2025-07-02
 
 ### Added
