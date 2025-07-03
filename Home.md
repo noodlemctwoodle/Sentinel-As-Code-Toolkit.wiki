@@ -15,7 +15,7 @@
 - **[ARM to YAML Conversion](https://github.com/noodlemctwoodle/SentinelCodeGuard/wiki/Decompile-ARM-to-YAML)** - Comprehensive migration guide
 - **[Configuration](https://github.com/noodlemctwoodle/SentinelCodeGuard/wiki/Configuration-Guide)** - Detailed setup and customization
 - **[GUID Management](https://github.com/noodlemctwoodle/SentinelCodeGuard/wiki/GUID-Management)** - Why GUID Management Matters
-- **[Bulk Validation](https://github.com/noodlemctwoodle/SentinelCodeGuard/wiki/Bulk-Maintenance-&-Validation) - Validate and report on your current rule dataset
+- **[Bulk Validation](https://github.com/noodlemctwoodle/SentinelCodeGuard/wiki/Bulk-Maintenance-&-Validation)** - Validate and report on your current rule dataset
 
 ---
 
