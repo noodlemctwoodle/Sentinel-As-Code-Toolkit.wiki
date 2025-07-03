@@ -41,42 +41,43 @@ The "Generate Rule Template" feature provides a unified, interactive interface f
 The command presents a comprehensive template selector with:
 
 #### 📄 Standard Rule
-- **Icon**: `$(file-code)`
+
 - **Description**: General-purpose detection rule with standard fields
 - **Best For**: Most detection scenarios, SOC analyst workflows
 - **Complexity**: Medium
 
 #### ⚙️ Advanced Rule  
-- **Icon**: `$(gear)`
+
 - **Description**: Complex multi-stage detection with advanced fields
 - **Best For**: Sophisticated threat detection, advanced correlation
 - **Complexity**: High
 
 #### ⏰ Near Real-Time (NRT) Rule
-- **Icon**: `$(clock)`
+
 - **Description**: Low-latency alerting for immediate threats
 - **Best For**: Time-sensitive detections, critical asset monitoring
 - **Complexity**: Medium
 
 #### 📊 Behavior Analytics Rule
-- **Icon**: `$(graph)`
+
 - **Description**: Machine learning-based anomaly detection
 - **Best For**: Detecting unusual patterns, behavioral analysis
 - **Complexity**: High
 
 #### 📋 Minimal Rule
-- **Icon**: `$(file)`
+
 - **Description**: Basic template with essential fields only
 - **Best For**: Quick prototyping, simple rules, learning
 - **Complexity**: Low
 
 #### 📦 Fallback Rule
-- **Icon**: `$(archive)`
+
 - **Description**: Generic fallback template for edge cases
 - **Best For**: Custom scenarios, specialized requirements
 - **Complexity**: Variable
 
 ### Selection Features
+
 - **Search Integration**: Type to filter templates by name or description
 - **Detailed Information**: Each template shows use case and target audience
 - **Visual Icons**: Clear iconography for quick identification
