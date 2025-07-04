@@ -16,6 +16,49 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [v0.0.11] 2025-07-04
+
+#### ⚡ Performance & Security Enhancements
+
+- **Optimized Validation Engine** - Significantly improved rule validation performance with streamlined data processing
+- **Enhanced Security Framework** - Strengthened dependency management and updated security protocols
+- **Updated Dependencies** - Latest security patches and compatibility improvements for all core libraries
+
+#### 🔧 Infrastructure Improvements
+
+- **Modernized Build Pipeline** - Updated CI/CD workflows for more reliable builds and releases
+- **Enhanced Test Coverage** - Comprehensive test suite improvements ensuring higher code quality
+
+#### 🎯 User Experience Refinements
+
+- **Better Resource Management** - Optimized background processes for seamless development experience
+
+## [v0.0.10] 2025-07-03
+
+#### 🔌 Comprehensive Data Connector Validation
+
+- **Official Sentinel Connector Database** - Validates against the complete catalog of Microsoft Sentinel data connectors from Content Hub
+- **Smart Connector Suggestions** - Intelligent autocomplete for connector IDs with descriptions and categories  
+- **Data Type Validation** - Comprehensive validation of data types (tables) for each connector with helpful suggestions
+- **Custom Connector Support** - Full support for custom and codeless connectors alongside official ones
+- **Enhanced Error Messages** - Clear, actionable validation messages with suggested alternatives for misspelled connectors
+- **Category-Based Organization** - Connectors grouped by categories (Cloud, Network, Security, etc.) for easier discovery
+
+#### 📊 Improved IntelliSense & Hover Information
+
+- **Rich Connector Details** - Hover over connector IDs to see descriptions, categories, and available data types
+- **Data Type Tooltips** - Hover over data types to see which connectors provide them
+- **Always-Fresh Data** - Connector information automatically updated from official Microsoft sources
+- **Deprecation Warnings** - Alerts for deprecated connectors with migration guidance
+- **Smart Completion** - Context-aware suggestions that understand your rule requirements
+
+#### 🎯 Enhanced User Experience
+
+- **Eliminated False Positives** - No more "unknown connector" errors for valid Microsoft connectors
+- **Faster Development** - Instant validation and suggestions reduce time spent looking up connector documentation
+- **Professional Validation** - Enterprise-grade validation using the same data sources as Azure Portal
+- **Backward Compatibility** - Existing rules continue to work while benefiting from enhanced validation
+
 ## [v0.0.9] 2025-07-03
 
 #### 🌐 Enhanced MITRE ATT&CK Support
