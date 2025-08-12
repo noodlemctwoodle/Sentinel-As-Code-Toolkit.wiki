@@ -16,6 +16,24 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+### [v0.1.0] 2025-08-12
+
+#### ✨ New: Defender XDR Custom Detections
+
+- Export, import, and list Defender XDR custom detections via Microsoft Graph (no PowerShell required).
+- Service principal auth (client credentials) with secure secret storage; last-used clientId remembered.
+- Commands:
+  - Defender XDR: Configure Authentication
+  - Defender XDR: Clear Authentication
+  - Defender XDR: List Custom Detections
+  - Defender XDR: Export Custom Detections
+  - Defender XDR: Import Custom Detections
+  - Defender XDR: Show Auth Status
+
+#### 📊 Data
+
+- Refreshed Microsoft Sentinel connectors dataset (updated counts and timestamp).
+
 ## [v0.0.11] 2025-07-04
 
 #### ⚡ Performance & Security Enhancements
